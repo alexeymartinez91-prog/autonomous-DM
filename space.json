@@ -1,0 +1,8 @@
+{
+  "description": "A control panel for the DARK MUSCLE fitness Instagram content system where Alexey reviews market research, an editorial calendar, pending posts to approve or reject, published content and performance statistics.",
+  "entry": "client/dist/index.html",
+  "name": "DARK MUSCLE AUTONOMOUS — CEO Dashboard",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "dark-muscle-social-intelligence"
+}
