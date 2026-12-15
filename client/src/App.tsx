@@ -602,7 +602,7 @@ export function App() {
                       <div className="flex justify-between"><dt className="text-[var(--dim)]">Registros en el CRM</dt><dd className="font-bold num">{data.commercial.crmRecords}</dd></div>
                       <div className="flex justify-between"><dt className="text-[var(--dim)]">Colaboraciones activas</dt><dd className="font-bold num">{data.commercial.activeCollabs}</dd></div>
                       <div className="flex justify-between"><dt className="text-[var(--dim)]">Productos gratuitos</dt><dd className="font-bold num">{data.commercial.freeProducts}</dd></div>
-                      <div className="flex justify-between gap-3"><dt className="text-[var(--dim)]">Próximos seguimientos</dt><dd className="text-right font-bold">{data.commercial.nextFollowups}</dd></div>
+                      <div className="flex justify-between gap-3"><dt className="text-[var(--dim)]">Seguimientos</dt><dd className="text-right font-bold">{data.commercial.nextFollowups}</dd></div>
                     </dl>
                   ) : <p className="mt-2 text-sm text-[var(--dim)]">Sin resumen comercial registrado.</p>}
                   <button type="button" onClick={() => setTab("comercial")}
@@ -987,7 +987,7 @@ export function App() {
                     { n: String(data.commercial.crmRecords), l: "Registros en el CRM", s: "Panel de colaboraciones" },
                     { n: String(data.commercial.activeCollabs), l: "Colaboraciones activas", s: data.commercial.activeNames },
                     { n: String(data.commercial.freeProducts), l: "Productos gratuitos recibidos", s: "Objetivo número uno" },
-                    { n: data.commercial.nextFollowups || "—", l: "Próximos seguimientos", s: `Actualizado ${data.commercial.updatedLabel}` },
+                    { n: data.commercial.nextFollowups || "—", l: "Seguimientos", s: `Actualizado ${data.commercial.updatedLabel}` },
                   ].map((c) => (
                     <div key={c.l} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
                       <p className="display num text-4xl font-bold leading-none">{c.n}</p>

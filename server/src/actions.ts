@@ -734,4 +734,71 @@ export const Actions = {
       return { ok: true, message: `Media ${args.sort + 1} adjunta a ${args.code}.` };
     },
   }),
+
+  applyPauseCorrections: defineAction({
+    description: "Corrige los flecos de la pausa de envíos: el resumen comercial deja de anunciar seguimientos como si fueran a salir y las decisiones de pausa duplicadas se fusionan en una sola activa (oleada 1 en pausa, sin «Urgente»). Idempotente; no reactiva ningún envío ni toca cifras reales.",
+    request: z.object({}),
+    response: okResponse,
+    async handler(ctx): Promise<z.infer<typeof okResponse>> {
+      const db = ctx.db<typeof schema>();
+      const done: string[] = [];
+
+      // 1) Resumen comercial: reflejar la pausa conservando las cifras reales.
+      const commercialRows = await db.select().from(schema.commercialSummary)
+        .orderBy(desc(schema.commercialSummary.id)).limit(1);
+      const commercial = commercialRows[0];
+      if (commercial && !/pausa/i.test(commercial.nextFollowups)) {
+        await db.insert(schema.commercialSummary).values({
+          crmRecords: commercial.crmRecords,
+          activeCollabs: commercial.activeCollabs,
+          activeNames: commercial.activeNames,
+          freeProducts: commercial.freeProducts,
+          nextFollowups: "En pausa — sin envíos",
+          note: `Envíos en pausa por orden de Alexey («De momento no envíes nada», 14 dic 2026): los seguimientos previstos para el ${commercial.nextFollowups} (Gorilla Wear y CrownX incluidos) no se enviarán y ninguno se ha enviado; quedan preparados hasta que Alexey reactive los envíos. ${commercial.note}`,
+          updatedLabel: "15 dic 2026",
+        });
+        done.push("resumen comercial en pausa");
+      }
+
+      // 2) Una sola decisión activa de pausa; la oleada 1 queda «en pausa», nunca «Urgente».
+      const alertRows = await db.select().from(schema.alerts).orderBy(asc(schema.alerts.id));
+      const isPauseDecision = (a: (typeof alertRows)[number]) =>
+        a.kind === "decision" && a.status === "activa" &&
+        (/pausa/i.test(a.title) || /pausad/i.test(a.title));
+      const pauseDecisions = alertRows.filter(isPauseDecision);
+      const keeper = pauseDecisions[0];
+      if (keeper) {
+        await db.update(schema.alerts).set({
+          title: "Oleada 1 de gifting en pausa — reactivar solo cuando Alexey lo decida",
+          body: "Alexey pausó todos los envíos comerciales el 14 dic 2026 («De momento no envíes nada»). Las propuestas de la oleada 1 y los seguimientos (Gorilla Wear y CrownX incluidos) están preparados y guardados; ninguno se ha enviado y ningún agente contacta marcas hasta que Alexey reactive los envíos. La investigación, el registro y los informes continúan.",
+          severity: "baja",
+        }).where(eq(schema.alerts.id, keeper.id));
+        for (const dup of pauseDecisions.slice(1)) {
+          await db.update(schema.alerts).set({
+            status: "resuelta",
+            resolvedLabel: "15 dic 2026 · duplicada, fusionada en la decisión de pausa",
+          }).where(eq(schema.alerts.id, dup.id));
+        }
+        if (pauseDecisions.length > 1) done.push(`${pauseDecisions.length - 1} decisión(es) de pausa duplicada(s) fusionada(s)`);
+      }
+      // Cualquier «OK en bloque» activo de la oleada 1 queda sustituido por la pausa.
+      for (const a of alertRows) {
+        if (a.kind === "decision" && a.status === "activa" && /oleada 1/i.test(a.title) && !/pausa/i.test(a.title)) {
+          await db.update(schema.alerts).set({
+            status: "resuelta",
+            resolvedLabel: "15 dic 2026 · sustituida por la pausa de envíos",
+          }).where(eq(schema.alerts.id, a.id));
+          done.push("decisión «Urgente» de la oleada 1 retirada");
+        }
+      }
+
+      ctx.invalidateQueries();
+      return {
+        ok: true,
+        message: done.length
+          ? `Flecos corregidos: ${done.join(", ")}. Ningún envío reactivado.`
+          : "Sin flecos que corregir: el panel ya refleja la pausa con una sola decisión activa.",
+      };
+    },
+  }),
 } satisfies ActionsModule;

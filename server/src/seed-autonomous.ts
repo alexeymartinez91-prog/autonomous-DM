@@ -7,14 +7,14 @@ export const AGENTS_SEED = [
   { key: "reels", name: "Reels AI", role: "Reels faceless: guion, narración, subtítulos e identidad visual.", cadence: "Dom · mar · jue 16:00", status: "Activo", lastRunLabel: "", lastSummary: "Cadencia objetivo: 3 Reels/semana (lun · mié · vie 13:00)." },
   { key: "growth", name: "Growth AI", role: "Tendencias, horarios, ganchos y experimentos de crecimiento.", cadence: "Mié · vie", status: "Activo", lastRunLabel: "", lastSummary: "5 experimentos definidos; primeras lecturas desde el 18–21 dic." },
   { key: "community", name: "Community AI", role: "Comentarios, DMs, preguntas frecuentes y bienvenidas permitidas.", cadence: "Revisión cada 3 h", status: "Activo", lastRunLabel: "", lastSummary: "Base FAQ creada; sin mensajes masivos ni spam." },
-  { key: "sponsorship", name: "Sponsorship AI", role: "Captación de gifting y colaboraciones; prioridad: productos gratuitos.", cadence: "Mar · jue", status: "Activo", lastRunLabel: "", lastSummary: "30 registros en el CRM, 2 colaboraciones activas, 0 productos gratuitos recibidos aún." },
+  { key: "sponsorship", name: "Sponsorship AI", role: "Captación de gifting y colaboraciones; prioridad: productos gratuitos.", cadence: "Mar · jue", status: "Activo", lastRunLabel: "", lastSummary: "30 registros en el CRM, 2 colaboraciones activas, 0 productos gratuitos recibidos aún. Envíos en pausa por orden de Alexey («De momento no envíes nada»): la oleada 1 y los seguimientos quedan preparados sin enviar." },
   { key: "analytics", name: "Analytics AI", role: "Métricas reales de Instagram y aprendizaje semanal.", cadence: "Lunes", status: "Activo", lastRunLabel: "", lastSummary: "Línea base 14 dic 2026 registrada; primera lectura tras publicar el carrusel 001." },
   { key: "brand-protection", name: "Brand Protection AI", role: "Suplantaciones, estafas, spam y uso no autorizado de la marca.", cadence: "Diario 21:30", status: "Activo", lastRunLabel: "14 dic 2026", lastSummary: "Último escaneo sin incidentes: 0 suplantaciones, 0 estafas, 42 comentarios revisados sin spam confirmado." },
   { key: "opportunity", name: "Opportunity AI", role: "Eventos, programas de embajadores y campañas de creadores en España/Europa.", cadence: "Lun · jue", status: "Activo", lastRunLabel: "", lastSummary: "Candidatura DEKA Ambassador 2027 detectada con plazo 14 dic 2026." },
 ];
 
 export const DECISIONS_SEED = [
-  { kind: "decision", title: "OK en bloque a la oleada 1 de gifting", body: "Propuestas preparadas para marcas de la primera oleada. Nada se envía sin tu OK en bloque (cada envío en Instagram/Gmail mostrará además su tarjeta de aprobación).", severity: "alta", createdLabel: "14 dic 2026" },
+  { kind: "decision", title: "Oleada 1 de gifting en pausa — reactivar solo cuando Alexey lo decida", body: "Alexey pausó todos los envíos comerciales el 14 dic 2026 («De momento no envíes nada»). Las propuestas de la oleada 1 y los seguimientos (Gorilla Wear y CrownX incluidos) están preparados y guardados; ninguno se ha enviado y ningún agente contacta marcas hasta que Alexey reactive los envíos. La investigación, el registro y los informes continúan.", severity: "baja", createdLabel: "15 dic 2026" },
   { kind: "decision", title: "Candidatura DEKA Ambassador 2027 — plazo 14 dic 2026", body: "Oportunidad detectada por Opportunity AI con fecha límite hoy. Decide si presentamos la candidatura.", severity: "alta", createdLabel: "14 dic 2026" },
   { kind: "decision", title: "Activar Meta Creator Marketplace en la app", body: "Solo puedes activarlo tú desde la app de Instagram; abre la puerta a campañas de marcas dentro de Meta.", severity: "media", createdLabel: "14 dic 2026" },
   { kind: "decision", title: "Conectar Gmail", body: "Sin Gmail conectado, el email comercial espera: de momento formularios oficiales y DMs. Conectarlo desbloquea la captación por correo.", severity: "media", createdLabel: "14 dic 2026" },
@@ -51,9 +51,9 @@ export const COMMERCIAL_SEED = {
   activeCollabs: 2,
   activeNames: "Zumub · MasMusculo",
   freeProducts: 0,
-  nextFollowups: "15–17 dic 2026",
-  note: "CRM en el panel de colaboraciones (dark-muscle-panel-colaboraciones). Prioridad: gifting gratuito; se rechaza cualquier oferta que exija pagar, compra obligatoria o envío a cargo de Alexey.",
-  updatedLabel: "14 dic 2026",
+  nextFollowups: "En pausa — sin envíos",
+  note: "Envíos en pausa por orden de Alexey («De momento no envíes nada», 14 dic 2026): los seguimientos previstos para el 15–17 dic (Gorilla Wear y CrownX incluidos) no se enviarán y ninguno se ha enviado; quedan preparados hasta que Alexey reactive los envíos. CRM en el panel de colaboraciones (dark-muscle-panel-colaboraciones). Prioridad: gifting gratuito; se rechaza cualquier oferta que exija pagar, compra obligatoria o envío a cargo de Alexey.",
+  updatedLabel: "15 dic 2026",
 };
 
 export const INSIGHTS_SEED = {
